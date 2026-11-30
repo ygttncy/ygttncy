@@ -1,6 +1,10 @@
 name: Update GitHub profile stats
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-stats.yml'
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
@@ -25,6 +29,14 @@ jobs:
         run: |
           if [ -z "$METRICS_TOKEN" ]; then
             echo 'Missing METRICS_TOKEN. Add it in Settings > Secrets and variables > Actions.'
+            exit 1
+          fi
+          if ! curl --fail --silent --show-error --output /dev/null \
+            --connect-timeout 10 --max-time 30 \
+            --header "Authorization: Bearer $METRICS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/user"; then
+            echo '::error::METRICS_TOKEN authentication failed. Check token validity and GitHub API availability.'
             exit 1
           fi
 
