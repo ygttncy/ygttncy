@@ -21,10 +21,10 @@ jobs:
 
       - name: Check private statistics token
         env:
-          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
-          if [ -z "$PROFILE_STATS_TOKEN" ]; then
-            echo 'Missing PROFILE_STATS_TOKEN. Add it in Settings > Secrets and variables > Actions.'
+          if [ -z "$METRICS_TOKEN" ]; then
+            echo 'Missing METRICS_TOKEN. Add it in Settings > Secrets and variables > Actions.'
             exit 1
           fi
 
@@ -34,7 +34,7 @@ jobs:
           card: stats
           options: 'username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=tokyonight&bg_color=0D1117&title_color=60A5FA&text_color=C9D1D9&icon_color=60A5FA&include_all_commits=true'
           path: profile/stats.svg
-          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN }}
           fail_on_error: 'true'
 
       - name: Generate programming languages
@@ -43,7 +43,7 @@ jobs:
           card: top-langs
           options: 'username=${{ github.repository_owner }}&layout=compact&langs_count=7&hide_border=true&theme=tokyonight&bg_color=0D1117&title_color=60A5FA&text_color=C9D1D9'
           path: profile/top-langs.svg
-          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN }}
           fail_on_error: 'true'
 
       - name: Commit generated cards
